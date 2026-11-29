@@ -203,7 +203,7 @@ When the user says "Please add/integrate/incorporate the <filename>.json file" o
 
 1. **Add a JSON file** to `src/data/blog/`. `src/data/blog/index.ts` loads every `*.json` file with `import.meta.glob`. Do not add a manual import, a `blogPostsByTopic` entry, or a topic registration.
 2. **Match the `BlogPost` shape**: numeric `id`, human-readable `date`, HTML `content`, a `category` from `src/data/blog/categories.ts`, Title Case `tags`, and an explicit `slug` when the URL must stay stable. Use a local or existing image path. Prefer a unique `id` because some lists still use it as a React key. Related posts match on slug, not id.
-3. **Interactive tools** are not loaded from article HTML. The only supported placeholders are `data-blog-tool="contrast-comparison"`, `contrast-generator`, and `color-pairing`. A new tool needs an explicit React mapping in `src/pages/blogContent.tsx`.
+3. **Interactive tools** are not loaded from article HTML. The supported placeholders are `data-blog-tool="contrast-comparison"`, `contrast-generator`, `color-pairing`, and `presidential-guessing-game`. A new tool needs an explicit React mapping in `src/pages/blogContent.tsx`.
 4. **Verify** with `npm test -- --run` and the blog route `/resources/blog/<slug>`.
 
 **Command Examples** (all trigger the same process):

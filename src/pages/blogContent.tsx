@@ -14,10 +14,17 @@ const ColorPairing = lazy(() => import("@/components/blog-tools/color-contrast/C
   default: module.ColorPairing,
 })));
 
+const PresidentialGuessingGame = lazy(() => import(
+  "@/components/blog-tools/presidential-guessing-game/PresidentialGuessingGame"
+).then((module) => ({
+  default: module.PresidentialGuessingGame,
+})));
+
 const BLOG_TOOL_COMPONENTS = {
   "contrast-comparison": ContrastComparison,
   "contrast-generator": ContrastGenerator,
   "color-pairing": ColorPairing,
+  "presidential-guessing-game": PresidentialGuessingGame,
 } as const;
 
 type BlogToolName = keyof typeof BLOG_TOOL_COMPONENTS;
@@ -47,10 +54,8 @@ function readYouTubeEmbed(domNode: BlogDomNode): { videoId: string; title?: stri
 }
 
 function knownToolName(value: string | undefined): BlogToolName | null {
-  if (value === "contrast-comparison") return "contrast-comparison";
-  if (value === "contrast-generator") return "contrast-generator";
-  if (value === "color-pairing") return "color-pairing";
-  return null;
+  if (!value || !Object.hasOwn(BLOG_TOOL_COMPONENTS, value)) return null;
+  return value as BlogToolName;
 }
 
 function readBlogToolName(domNode: BlogDomNode): BlogToolName | null {

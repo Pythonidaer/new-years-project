@@ -190,11 +190,13 @@ You can paste standard YouTube embed iframe markup into the content. The parser 
 <div data-blog-tool="contrast-comparison"></div>
 <div data-blog-tool="contrast-generator"></div>
 <div data-blog-tool="color-pairing"></div>
+<div data-blog-tool="presidential-guessing-game"></div>
 ```
 
 - `contrast-comparison` renders the low-contrast / high-contrast example.
 - `contrast-generator` renders the random pair generator (7:1 or higher).
 - `color-pairing` renders the base-color pairing tool.
+- `presidential-guessing-game` renders the presidential letter-guessing game.
 
 Unknown values are left as ordinary HTML. The article cannot name an arbitrary component, and these tools are not iframed copies of the old standalone pages. Each instance keeps its own state.
 
@@ -239,7 +241,7 @@ YouTube replacement is unchanged and runs before the tool mapping.
 
 ### An interactive placeholder renders as an empty div
 
-**Fix**: The `data-blog-tool` value has to be one of the three mapped names. Add a new explicit entry in `src/pages/blogContent.tsx` if you are introducing a new tool. Do not put a component path or script in the JSON.
+**Fix**: The `data-blog-tool` value has to be one of the mapped names. Add a new explicit entry in `src/pages/blogContent.tsx` if you are introducing a new tool. Do not put a component path or script in the JSON.
 
 ## Example: Complete Integration
 
